@@ -1,0 +1,91 @@
+{
+  "method": "Intent/rejection only, not numerical accuracy; exploratory human-curated challenge",
+  "correct": 10,
+  "total": 12,
+  "records": [
+    {
+      "question": "What's the typical alcohol reading?",
+      "expected": "summary",
+      "actual": "summary",
+      "correct": true,
+      "error": null
+    },
+    {
+      "question": "How does alcohol vary among cultivars?",
+      "expected": "group",
+      "actual": "reject",
+      "correct": false,
+      "error": "Specify an aggregation such as mean, median or count by category."
+    },
+    {
+      "question": "Which cultivar has the greatest average alcohol?",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "error": "Ranking group aggregates is not supported; request mean by category."
+    },
+    {
+      "question": "Is there a link between magnesium and proline?",
+      "expected": "correlation",
+      "actual": "correlation",
+      "correct": true,
+      "error": null
+    },
+    {
+      "question": "How many cultivars are there?",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "error": "Distinct category count is not supported; ask for row counts by category."
+    },
+    {
+      "question": "List the five lightest observations by proline",
+      "expected": "top",
+      "actual": "reject",
+      "correct": false,
+      "error": "Unsupported or ambiguous question. Ask about counts, summaries, grouped aggregates, correlations, rankings, or a two-group test."
+    },
+    {
+      "question": "Report the median of malic acid",
+      "expected": "summary",
+      "actual": "summary",
+      "correct": true,
+      "error": null
+    },
+    {
+      "question": "Do class_0 and class_2 differ in mean alcohol by cultivar?",
+      "expected": "test",
+      "actual": "test",
+      "correct": true,
+      "error": null
+    },
+    {
+      "question": "Give the mean of ash and alcohol",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "error": "Specify exactly one numeric column."
+    },
+    {
+      "question": "Compute correlation between alcohol and proline where cultivar is class_2",
+      "expected": "reject",
+      "actual": "reject",
+      "correct": true,
+      "error": "Filters, joins, prediction and causal modeling are not supported."
+    },
+    {
+      "question": "Compare mean hue across cultivar",
+      "expected": "group",
+      "actual": "group",
+      "correct": true,
+      "error": null
+    },
+    {
+      "question": "Provide the number of records in this dataset",
+      "expected": "count",
+      "actual": "count",
+      "correct": true,
+      "error": null
+    }
+  ]
+}
