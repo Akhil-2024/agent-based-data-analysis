@@ -1,48 +1,33 @@
-# Agentic AI System for Automated Data Analysis — Interview guide
-
-## Two-minute explanation
-
-I developed a natural-language analytics system for users who need to understand structured data without writing SQL or Python. The application accepts CSV files and includes the UCI Wine dataset for a reproducible demonstration.
-
-LangGraph manages a shared state containing the question, dataset, proposed plan, trace, result and error. A supervisor checks the request, then the planner creates a structured plan. In LLM mode, LangChain connects a prompt template to an OpenAI-compatible chat model and a strict Pydantic output parser. Without an API key, my TF-IDF and logistic-regression classifier and schema rules create the plan locally.
-
-The validator checks required columns, data types, supported operations and limits. If the LLM produces an invalid plan or is unavailable, LangGraph conditionally routes to one local repair and revalidates. Only validated plans reach a narrow LangChain analytical tool. SQL handles grouped counts, means and row ranking; Pandas, NumPy and SciPy calculate statistical evidence. The reporter is a deterministic LangChain runnable; the model cannot invent the numerical results. A FastAPI dashboard exposes the table, chart, SQL and trace.
-
-My local hybrid planner reproduced 40/40 correct tasks on a small curated benchmark, compared with 21/40 for keyword routing and 27/40 for ML-only intent classification. These are local results, not live LLM accuracy. Automated integration tests cover actual graph execution, LangChain tools, mocked model responses, invalid plans, fallback and safety.
-
-## Example to demonstrate
-
-Run:
-```bash
-python -m src.cli "Average revenue by region" --csv experiments/demo_sales.csv
-```
-
-1. LangGraph accepts the question and invokes the planner.
-2. The plan identifies intent group, numeric measure revenue, categorical group region and aggregation mean.
-3. The validator confirms both columns and the operation.
-4. The LangChain sql_analytics tool compiles a read-only SQLite query.
-5. The result shows North 39,666.67, South 48,333.33 and West 59,000.00.
-6. The reporter returns the table, chart, SQL, and workflow trace.
-
-With a configured API, repeat using `--mode llm`. Check planner_used=langchain_llm for a successful LLM plan or local_fallback for a repair.
-
-## Questions interviewers may ask
-
-- **Why LangChain?** It provides model adapters, prompt templates, typed output parsing, StructuredTool wrappers and a reporting runnable. The model proposes a plan rather than unrestricted SQL.
-- **Why LangGraph?** It represents workflow stages as a StateGraph, shares state between nodes, routes valid plans to tools and invalid LLM plans to one revalidated fallback, and terminates explicitly.
-- **Does the LLM choose tools directly?** No. The plan's validated intent determines tool selection. This intentionally constrains tool access.
-- **Why use local ML too?** It provides offline operation, an experimental baseline and a fallback when the remote model fails.
-- **How do you reduce hallucinations?** Numeric output comes from the supplied dataset, not model guesses. Schema validation and fixed tools reduce hallucination and code-execution risks but do not guarantee correct semantic interpretation.
-- **What tests did you run?** Native and graph parity, prompt/schema privacy, actual LangChain adapter with mocked HTTP, schema and malformed-response repair, no unsafe execution, data uploads, statistics and the curated benchmark.
-- **How is performance measured?** Supported questions must use the correct intent and match independently calculated evidence; unsupported questions must be rejected. The local benchmark is not a production metric.
-- **What remains?** Live provider evaluation, larger independent benchmark, advanced filters/joins, authentication and deployment hardening.
-
-## Resume description
+# Interview walkthrough
 
 **Agentic AI System for Automated Data Analysis | Python, LangChain, LangGraph, LLMs, SQL, Pandas, SciPy, FastAPI**
 
-- Implemented a stateful agentic analytics workflow with LangGraph and LangChain for structured natural-language planning, validated tool execution and evidence-based reporting.
-- Built constrained Text-to-SQL and statistical analysis tools with conditional routing, schema validation and a bounded offline ML fallback.
-- Integrated a FastAPI dashboard with charts, analytical evidence and execution traces; evaluated the local planner on a curated 40-question benchmark.
+## Problem
 
-Use claims only after reviewing and reproducing the implementation; no production deployment or live LLM accuracy claim is made.
+A sales manager wants to analyze revenue without learning SQL or Python. The project lets the manager ask a question in ordinary English and inspect the computed answer.
+
+## Two-minute explanation
+
+I used a synthetic sales dataset with 12 transactions and four columns: region, product, units and revenue. The user can also upload a CSV.
+
+LangGraph manages the complete workflow and shares the question, data, plan, error, evidence and trace between nodes. The LangChain planner sends a prompt and column schema to an LLM, which returns a structured JSON plan.
+
+For example, "Total revenue by region" produces the group intent, revenue as the measure, region as the grouping column and sum as the aggregation. The validator checks that these columns actually exist and that their data types match the operation. If a plan is invalid, the Repair Agent sends the validation error and previous plan to the LLM, revises the plan once and sends it back to the validator.
+
+When validation succeeds, the Execution Agent uses a LangChain tool to perform a constrained read-only SQLite query, a Pandas summary or SciPy correlation. For the sales example, the totals are North 290,000, South 210,000 and West 430,000. The Reporting Agent uses a LangChain runnable to explain the calculated evidence; it does not ask the LLM to generate numbers. The FastAPI dashboard displays the answer, table, chart, SQL, plan and agent trace.
+
+## Questions and answers
+
+- **Why LangChain?** Prompt templates, model adapter, Pydantic structured outputs, analytical tool wrappers and evidence reporting.
+- **Why LangGraph?** Shared state, explicit nodes and conditional edges: a valid plan goes to execution; an invalid plan goes to repair and revalidation.
+- **Does the LLM write SQL?** No. It proposes structured fields; the validated plan is converted into trusted read-only SQLite queries.
+- **What if the LLM gives a wrong column?** The validator rejects it, the repair agent receives the error, and the revised plan is validated again. If it remains invalid, the system reports rejection.
+- **Why Pandas and SciPy?** Pandas computes descriptive statistics and SciPy computes Pearson correlation between two numerical columns.
+- **Does the reporter use an LLM?** It uses a deterministic LangChain runnable for evidence-based insights, reducing numerical hallucinations.
+
+## Resume description
+
+- Built a LangGraph-based agentic analytics workflow using LangChain LLM planning, schema validation, conditional repair and read-only analytical tools.
+- Integrated SQL, Pandas and SciPy analysis with a FastAPI dashboard for evidence-based answers and visualizations.
+
+Live LLM operation requires an API key. Mocked-provider integration tests do not establish live LLM accuracy.

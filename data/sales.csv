@@ -1,0 +1,13 @@
+region,product,units,revenue
+North,Laptop,2,100000
+North,Phone,4,80000
+North,Laptop,1,50000
+North,Phone,3,60000
+South,Laptop,1,50000
+South,Phone,2,40000
+South,Laptop,2,100000
+South,Phone,1,20000
+West,Laptop,3,150000
+West,Phone,5,100000
+West,Laptop,2,100000
+West,Phone,4,80000
