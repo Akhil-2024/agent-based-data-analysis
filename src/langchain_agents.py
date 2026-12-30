@@ -29,7 +29,7 @@ def chat_model():
 
 
 INSTRUCTIONS = (
-    "You are a sales data analysis planner. Return a single JSON object. "
+    "You are a data analysis planner. Return a single JSON object. "
     "Supported operations: count dataset rows; group a numeric measure by a category "
     "using sum or mean (or count rows); summarize one numeric column; compute Pearson "
     "correlation between two numeric columns; rank rows by one numeric column. "
@@ -76,7 +76,7 @@ def execution_tools(frame):
         return run_scipy(Plan.model_validate(plan), frame)
 
     return {
-        "sql_analysis": StructuredTool.from_function(sql_analysis, description="Read-only sales count, grouped aggregation or ranked rows."),
+        "sql_analysis": StructuredTool.from_function(sql_analysis, description="Read-only row count, grouped aggregation or ranked rows."),
         "pandas_summary": StructuredTool.from_function(pandas_summary, description="Descriptive statistics for one numeric measure."),
         "scipy_correlation": StructuredTool.from_function(scipy_correlation, description="Pearson correlation between two numeric measures."),
     }

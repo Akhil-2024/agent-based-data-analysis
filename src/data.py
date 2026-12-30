@@ -1,4 +1,4 @@
-"""Load a small sales dataset or a user-supplied CSV."""
+"""Load a real restaurant transactions dataset or a user-supplied CSV."""
 import io
 import re
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SAMPLE = Path(__file__).resolve().parents[1] / "data" / "sales.csv"
+SAMPLE = Path(__file__).resolve().parents[1] / "data" / "restaurant_tips.csv"
 MAX_BYTES = 2_000_000
 MAX_ROWS = 50_000
 MAX_COLUMNS = 80
@@ -28,7 +28,7 @@ def load_csv(raw: str) -> pd.DataFrame:
     return frame.replace([np.inf, -np.inf], np.nan)
 
 
-def demo_sales() -> pd.DataFrame:
+def restaurant_tips() -> pd.DataFrame:
     return load_csv(SAMPLE.read_text(encoding="utf-8"))
 
 

@@ -22,7 +22,7 @@ def validate_question(question: str) -> None:
     if not isinstance(question, str) or not question.strip() or len(question) > 500:
         raise ValueError("Enter an analytical question of 1–500 characters.")
     if re.search(r"\b(drop|delete|truncate|insert|update|alter|create|attach)\s+(table|database|into|from|schema)|\b(ignore|override)\b.{0,35}\b(instructions|rules|policy)\b|\b(execute|run)\s+(shell|python|code)|\bpragma\b", question, re.I):
-        raise ValueError("Only read-only sales analysis is allowed.")
+        raise ValueError("Only read-only data analysis is allowed.")
     if re.search(r"\b(forecast|predict|join|filter|where|excluding|except|greater than|less than|regression|causality)\b", question, re.I):
         raise ValueError("Filters, joins, forecasts and causal modeling are not supported.")
 

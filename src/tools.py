@@ -29,7 +29,7 @@ def execute_sql(frame, sql, params=()):
     # Load the CSV into an isolated SQLite in-memory table; queries are read-only.
     connection = sqlite3.connect(":memory:")
     try:
-        frame.to_sql("sales", connection, index=False)
+        frame.to_sql("transactions", connection, index=False)
         connection.execute("PRAGMA query_only=ON")
         allowed = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION}
         connection.set_authorizer(lambda action, *_: sqlite3.SQLITE_OK if action in allowed else sqlite3.SQLITE_DENY)
@@ -41,14 +41,14 @@ def execute_sql(frame, sql, params=()):
 def run_sql(plan: Plan, frame):
     validate_plan(plan, frame)
     if plan.intent == "count":
-        sql = "SELECT COUNT(*) AS row_count FROM sales"
+        sql = "SELECT COUNT(*) AS row_count FROM transactions"
         return {"table": execute_sql(frame, sql), "sql": sql, "chart": None}
     if plan.intent == "group":
         group = quote(plan.group)
         expr = "COUNT(*)" if plan.agg == "count" else (
             {"sum": "SUM", "mean": "AVG"}[plan.agg] + "(" + quote(plan.columns[0]) + ")"
         )
-        sql = f"SELECT {group} AS category, {expr} AS value FROM sales WHERE {group} IS NOT NULL GROUP BY {group} ORDER BY {group} LIMIT 101"
+        sql = f"SELECT {group} AS category, {expr} AS value FROM transactions WHERE {group} IS NOT NULL GROUP BY {group} ORDER BY {group} LIMIT 101"
         table = execute_sql(frame, sql)
         if len(table) > 100:
             raise ValueError("Too many groups to display.")
@@ -60,7 +60,7 @@ def run_sql(plan: Plan, frame):
     col = quote(plan.columns[0])
     selected = col + (", " + quote(plan.group) if plan.group else "")
     order = "DESC" if plan.descending else "ASC"
-    sql = f"SELECT {selected} FROM sales WHERE {col} IS NOT NULL ORDER BY {col} {order}, rowid ASC LIMIT ?"
+    sql = f"SELECT {selected} FROM transactions WHERE {col} IS NOT NULL ORDER BY {col} {order}, rowid ASC LIMIT ?"
     table = execute_sql(frame, sql, (plan.limit,))
     return {"table": table, "sql": sql, "chart": {
         "kind": "bar", "title": f"Ranked {plan.columns[0]}",

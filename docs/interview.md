@@ -4,17 +4,19 @@
 
 ## Problem
 
-A sales manager wants to analyze revenue without learning SQL or Python. The project lets the manager ask a question in ordinary English and inspect the computed answer.
+A restaurant manager wants to analyze bills and tips without learning SQL or Python. The project lets the manager ask a question in ordinary English and inspect the computed answer.
 
 ## Two-minute explanation
 
-I used a synthetic sales dataset with 12 transactions and four columns: region, product, units and revenue. The user can also upload a CSV.
+I used the real Restaurant Tips dataset, containing 244 recorded transactions collected by a waiter over several months and reported by Bryant and Smith (1995). I retained four original columns: day, time, total_bill and tip (USD). The user can also upload a CSV.
 
 LangGraph manages the complete workflow and shares the question, data, plan, error, evidence and trace between nodes. The LangChain planner sends a prompt and column schema to an LLM, which returns a structured JSON plan.
 
-For example, "Total revenue by region" produces the group intent, revenue as the measure, region as the grouping column and sum as the aggregation. The validator checks that these columns actually exist and that their data types match the operation. If a plan is invalid, the Repair Agent sends the validation error and previous plan to the LLM, revises the plan once and sends it back to the validator.
+For example, "Total bill amount by day" produces the group intent, total_bill as the measure, day as the grouping column and sum as the aggregation. The validator checks that these columns actually exist and that their data types match the operation. If a plan is invalid, the Repair Agent sends the validation error and previous plan to the LLM, revises the plan once and sends it back to the validator.
 
-When validation succeeds, the Execution Agent uses a LangChain tool to perform a constrained read-only SQLite query, a Pandas summary or SciPy correlation. For the sales example, the totals are North 290,000, South 210,000 and West 430,000. The Reporting Agent uses a LangChain runnable to explain the calculated evidence; it does not ask the LLM to generate numbers. The FastAPI dashboard displays the answer, table, chart, SQL, plan and agent trace.
+When validation succeeds, the Execution Agent uses a LangChain tool to perform a constrained read-only SQLite query, a Pandas summary or SciPy correlation. For the restaurant example, the recorded bill totals are Friday $325.88, Saturday $1,778.40, Sunday $1,627.16 and Thursday $1,096.33. These are observed totals, not total restaurant revenue; group sizes differ. The Reporting Agent uses a LangChain runnable to explain the calculated evidence; it does not ask the LLM to generate numbers. The FastAPI dashboard displays the answer, table, chart, SQL, plan and agent trace.
+
+Dataset provenance: [Seaborn tips.csv](https://github.com/mwaskom/seaborn-data/blob/master/tips.csv) and [R dataset documentation](https://search.r-project.org/CRAN/refmans/reshape/html/tips.html).
 
 ## Questions and answers
 

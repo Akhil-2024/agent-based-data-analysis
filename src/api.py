@@ -7,9 +7,9 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from src.agents import analyze
-from src.data import demo_sales, load_csv, schema
+from src.data import restaurant_tips, load_csv, schema
 
-app = FastAPI(title="Agentic AI System for Automated Data Analysis", version="3.0.0")
+app = FastAPI(title="Agentic AI System for Automated Data Analysis", version="3.1.0")
 
 
 class Request(BaseModel):
@@ -24,14 +24,14 @@ def home():
 
 @app.get("/dataset")
 def dataset():
-    frame = demo_sales()
-    return {"name": "Demo sales", "rows": len(frame), "schema": schema(frame),
+    frame = restaurant_tips()
+    return {"name": "Restaurant Tips (real observations)", "rows": len(frame), "schema": schema(frame),
             "records": frame.to_dict("records"), "llm_configured": bool(os.getenv("LLM_API_KEY"))}
 
 
 @app.post("/analyze")
 def endpoint(req: Request):
     try:
-        return analyze(req.question, load_csv(req.csv) if req.csv is not None else demo_sales())
+        return analyze(req.question, load_csv(req.csv) if req.csv is not None else restaurant_tips())
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
