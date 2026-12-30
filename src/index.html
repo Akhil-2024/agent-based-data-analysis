@@ -8,14 +8,14 @@
 </style>
 </head>
 <body>
-<header><h1>Agentic AI System for Automated Data Analysis</h1><p>LangGraph workflow · LangChain planner and tools · Restaurant analytics</p></header>
+<header><h1>Agentic AI System for Automated Data Analysis</h1><p>LangGraph workflow · LangChain planner and tools · E-commerce analytics</p></header>
 <main>
 <aside>
-<section class="panel"><h2>Restaurant Tips dataset</h2><p id="source" class="muted"></p><div class="scroll" id="sample"></div><label for="csv">Or upload a CSV</label><input type="file" id="csv" accept=".csv,text/csv"><p class="muted">Maximum 2 MB. Raw rows stay in the local analysis layer.</p><button id="reset">Use restaurant dataset</button></section>
+<section class="panel"><h2>UCI Online Retail dataset</h2><p id="source" class="muted"></p><div class="scroll" id="sample"></div><label for="csv">Or upload a CSV</label><input type="file" id="csv" accept=".csv,text/csv"><p class="muted">Maximum 2 MB. Raw rows stay in the local analysis layer.</p><button id="reset">Use retail dataset</button></section>
 <section class="panel"><h2>LLM connection</h2><p class="muted" id="key">Checking configuration…</p></section>
 </aside>
 <section>
-<div class="panel"><h2>Your question</h2><textarea id="question" aria-label="Analytics question" maxlength="500">Total bill amount by day</textarea><div id="examples" class="examples"></div><button id="run">Analyze</button><p id="status" class="muted" role="status"></p></div>
+<div class="panel"><h2>Your question</h2><textarea id="question" aria-label="Analytics question" maxlength="500">Total sales amount by country</textarea><div id="examples" class="examples"></div><button id="run">Analyze</button><p id="status" class="muted" role="status"></p></div>
 <div id="result" aria-live="polite"></div>
 </section>
 </main>
@@ -25,11 +25,11 @@ let csv=null, demo=null, configured=false;
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
 const fmt=v=>v==null?'—':typeof v==='number'?Number(v.toPrecision(8)).toLocaleString('en-IN',{maximumFractionDigits:6}):String(v);
 function table(rows){const t=el('table');if(!rows.length)return t;const keys=Object.keys(rows[0]);let h=el('tr');keys.forEach(k=>h.append(el('th',k)));t.append(h);rows.forEach(r=>{let tr=el('tr');keys.forEach(k=>tr.append(el('td',fmt(r[k]))));t.append(tr)});return t}
-function showDemo(){csv=null;$('csv').value='';if(!demo)return;$('source').textContent=demo.rows+' real observations · 4 columns (first 8 rows shown)';$('sample').replaceChildren(table(demo.records.slice(0,8)));}
+function showDemo(){csv=null;$('csv').value='';if(!demo)return;$('source').textContent=demo.rows+' real sales line items · 4 columns (first 8 rows shown)';$('sample').replaceChildren(table(demo.records.slice(0,8)));}
 fetch('/dataset').then(r=>{if(!r.ok)throw Error('Dataset unavailable');return r.json()}).then(d=>{demo=d;configured=d.llm_configured;showDemo();$('key').textContent=configured?'API key configured. Questions use the LangChain LLM planner.':'Set LLM_API_KEY on the server, then restart and reload.'}).catch(e=>{$('source').textContent=e.message});
 $('reset').onclick=showDemo;
 $('csv').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2000000){$('status').textContent='CSV exceeds 2 MB.';return}csv=await f.text();$('source').textContent=f.name;$('sample').replaceChildren(el('p','Uploaded CSV; schema validated during analysis.','muted'))};
-['Total bill amount by day','Average tip by day','Describe total_bill','Correlation between total_bill and tip','Top 3 total_bill values','How many records?'].forEach(q=>{let b=el('button',q);b.onclick=()=>{$('question').value=q};$('examples').append(b)});
+['Total sales amount by country','Average unit price by country','Describe sales amount','Correlation between quantity and unit price','Top 3 sales amounts','How many records?'].forEach(q=>{let b=el('button',q);b.onclick=()=>{$('question').value=q};$('examples').append(b)});
 function panel(title){let p=el('section',null,'panel');p.append(el('h2',title));$('result').append(p);return p}
 function draw(canvas,data){
  const w=canvas.clientWidth||580,h=270,dpr=Math.max(1,devicePixelRatio||1);canvas.width=w*dpr;canvas.height=h*dpr;const c=canvas.getContext('2d');c.scale(dpr,dpr);const left=76,right=w-18,top=18,bottom=h-52;

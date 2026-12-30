@@ -4,19 +4,19 @@
 
 ## Problem
 
-A restaurant manager wants to analyze bills and tips without learning SQL or Python. The project lets the manager ask a question in ordinary English and inspect the computed answer.
+An e-commerce sales manager wants to analyze sales by market without learning SQL or Python. The project lets the manager ask a question in ordinary English and inspect the computed answer.
 
 ## Two-minute explanation
 
-I used the real Restaurant Tips dataset, containing 244 recorded transactions collected by a waiter over several months and reported by Bryant and Smith (1995). I retained four original columns: day, time, total_bill and tip (USD). The user can also upload a CSV.
+I used the real UCI Online Retail dataset from a UK online retailer. For the demonstration I kept 3,072 positive-sale line items from the first day of the data (1 December 2010). The four columns are country, quantity, unit_price and sales_amount. Sales amount is quantity multiplied by unit price in GBP; no transactions are generated. The user can also upload a CSV.
 
 LangGraph manages the complete workflow and shares the question, data, plan, error, evidence and trace between nodes. The LangChain planner sends a prompt and column schema to an LLM, which returns a structured JSON plan.
 
-For example, "Total bill amount by day" produces the group intent, total_bill as the measure, day as the grouping column and sum as the aggregation. The validator checks that these columns actually exist and that their data types match the operation. If a plan is invalid, the Repair Agent sends the validation error and previous plan to the LLM, revises the plan once and sends it back to the validator.
+For example, "Total sales amount by country" produces the group intent, sales_amount as the measure, country as the grouping column and sum as the aggregation. The validator checks that these columns actually exist and that their data types match the operation. If a plan is invalid, the Repair Agent sends the validation error and previous plan to the LLM, revises the plan once and sends it back to the validator.
 
-When validation succeeds, the Execution Agent uses a LangChain tool to perform a constrained read-only SQLite query, a Pandas summary or SciPy correlation. For the restaurant example, the recorded bill totals are Friday $325.88, Saturday $1,778.40, Sunday $1,627.16 and Thursday $1,096.33. These are observed totals, not total restaurant revenue; group sizes differ. The Reporting Agent uses a LangChain runnable to explain the calculated evidence; it does not ask the LLM to generate numbers. The FastAPI dashboard displays the answer, table, chart, SQL, plan and agent trace.
+When validation succeeds, the Execution Agent uses a LangChain tool to perform a constrained read-only SQLite query, a Pandas summary or SciPy correlation. The UK has the highest positive sales amount in this subset (£54,818.08), and the Netherlands the lowest (£192.60), out of £58,960.79 across seven countries. These are line-item totals after exclusions, not profit or full-year net revenue. The Reporting Agent uses a LangChain runnable to explain the calculated evidence; it does not ask the LLM to generate numbers. The FastAPI dashboard displays the answer, table, chart, SQL, plan and agent trace.
 
-Dataset provenance: [Seaborn tips.csv](https://github.com/mwaskom/seaborn-data/blob/master/tips.csv) and [R dataset documentation](https://search.r-project.org/CRAN/refmans/reshape/html/tips.html).
+Dataset provenance: Chen, D. (2015), [UCI Online Retail](https://doi.org/10.24432/C5BW33), CC BY 4.0. The original workbook is published by UCI; the CSV is a documented subset with one derived sales amount column.
 
 ## Questions and answers
 
