@@ -1,8 +1,8 @@
 # Academic project report
-## Agent-Based AI System for Automated Data Analysis
+## Agentic AI System for Automated Data Analysis
 
 ### Abstract
-Structured-data analysis requires knowledge of database querying and statistics. This work implements a bounded agent-based system that maps natural-language questions to analytical intentions, validates schema-grounded plans, and executes trusted SQL or statistical tools. Experiments on the UCI Wine dataset compare a keyword baseline, a TF-IDF/logistic-regression classifier, and the proposed hybrid method. The hybrid approach improved correct task execution on a curated evaluation from 21/40 to 40/40, but harder paraphrases revealed important generalization limitations.
+Structured-data analysis requires knowledge of database querying and statistics. This work implements a bounded LangGraph-orchestrated, LangChain-enabled agentic system that maps natural-language questions to analytical intentions, validates schema-grounded plans, and executes trusted SQL or statistical tools. Experiments on the UCI Wine dataset compare a keyword baseline, a TF-IDF/logistic-regression classifier, and the proposed hybrid method. The hybrid approach improved correct task execution on a curated evaluation from 21/40 to 40/40, but harder paraphrases revealed important generalization limitations.
 
 ### 1. Problem formulation
 Given question q and dataset D with schema S, infer a typed plan p = (intent, columns, grouping, aggregation, constraints). The objective is to produce answer A = f(p,D) if validity V(p,S)=1; otherwise abstain. The key design separates planning (uncertain) from execution (deterministic).
@@ -13,11 +13,11 @@ Source: UCI Wine Recognition, distributed through scikit-learn. There are 178 ob
 No predictive model is trained on wine attributes. The ML model is an intent classifier trained on a small manually authored corpus of 49 analytical-language examples in seven classes. The Wine dataset supplies the analytical ground truth.
 
 ### 3. Proposed methodology
-1. **Planner:** convert question text to unigram/bigram TF-IDF vector. IDF uses sklearn's smoothed log((1+n)/(1+df))+1. Logistic regression estimates class probabilities using a linear classifier and regularization.
+1. **Planner:** in LLM mode a LangChain prompt/model/Pydantic parser chain creates a typed plan. In local mode, convert question text to unigram/bigram TF-IDF vector. IDF uses sklearn's smoothed log((1+n)/(1+df))+1. Logistic regression estimates class probabilities using a linear classifier and regularization.
 2. **Schema grounding:** match normalized column names with longest-phrase priority; use data types and structural linguistic cues to distinguish grouping, correlation, testing and ranking. Unlike a free-form generator, the planner emits a bounded structured plan.
 3. **Validator:** enforce supported intent, existing columns, numeric/category type constraints, cardinality and valid group labels. Reject unsupported filtering, joins and predictions.
-4. **Execution:** derive SQL only from the validated plan. Use fixed statistical functions where SQL is unnecessary. Dataset lives in a separate in-memory SQLite DB for each query.
-5. **Reporting:** generate results only from tool outputs, retain the evidence and trace. The optional LLM mode can repair one invalid plan using the local planner; there is no unlimited autonomous loop.
+4. **Execution:** LangChain StructuredTool instances wrap the safe analytics functions; derive SQL only from the validated plan. Use fixed statistical functions where SQL is unnecessary. Dataset lives in a separate in-memory SQLite DB for each query.
+5. **Graph and reporting:** LangGraph StateGraph manages shared state, input policy, conditional execution, and one local fallback after an invalid LLM plan. Repairs are revalidated. A deterministic LangChain runnable generates results solely from tool outputs and retains evidence and trace. There is no unlimited autonomous loop.
 
 ### 4. Mathematical operations
 - Mean: sum of observations divided by n. Sample standard deviation: square root of sum of squared deviations divided by n−1.
@@ -43,7 +43,7 @@ The harder paraphrase diagnostic exposed failures (5/12 initially). After target
 - Small training corpus and benchmark; language coverage is narrow.
 - No joins, filters, arbitrary code execution, causal claims or multi-step analysis beyond bounded plan repair.
 - SQL protection mitigates a limited threat model; production hosting needs authentication, request throttling, data-access controls and additional adversarial tests.
-- LLM and LangGraph are implemented optional integrations; live API evaluation has not been performed. No LLM quality claim follows from the local benchmark.
+- LangGraph is the default orchestration engine, with LangChain planning and bounded tools integrated. The LLM provider path is opt-in; integration tests exercise the real chain with a mocked HTTP response rather than a live provider. No LLM quality claim follows from the local benchmark.
 - The next scientific step is a blinded, multi-dataset benchmark with independently authored natural-language queries, separate training and test sets, and confidence intervals for accuracy.
 
 ### 8. Conclusion

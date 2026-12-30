@@ -1,5 +1,4 @@
 import unittest
-import importlib.util
 from unittest.mock import patch
 import pandas as pd
 from fastapi.testclient import TestClient
@@ -67,7 +66,6 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(client.get('/dataset').json()['rows'],178)
         self.assertEqual(client.post('/analyze',json={'question':'How many records?'}).json()['status'],'ok')
         self.assertEqual(client.post('/analyze',json={'question':'x','mode':'invalid'}).status_code,422)
-    @unittest.skipUnless(importlib.util.find_spec('langgraph'),'Optional LangGraph package not installed')
     def test_langgraph(self):
         self.assertEqual(analyze('Average alcohol by cultivar',self.frame,engine='langgraph')['status'],'ok')
 

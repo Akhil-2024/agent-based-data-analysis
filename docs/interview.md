@@ -1,34 +1,48 @@
-# Interview preparation
+# Agentic AI System for Automated Data Analysis — Interview guide
 
 ## Two-minute explanation
-Basically, the problem I wanted to address was that users need SQL, Python and statistics to extract insights from structured datasets. I designed an agent-based analytical framework which translates a natural-language question into an executable structured plan.
 
-For my experiments, I used the public UCI Wine Recognition dataset, containing 178 records and 13 chemical attributes with three cultivar classes. The planner first predicts the analytical intent using TF-IDF and logistic regression. I then ground the plan in the dataset schema, using column and type validation. A deterministic execution layer performs operations using SQLite, Pandas, NumPy or SciPy.
+I developed a natural-language analytics system for users who need to understand structured data without writing SQL or Python. The application accepts CSV files and includes the UCI Wine dataset for a reproducible demonstration.
 
-For example, if the user asks for average alcohol by cultivar, the system identifies the numeric measure and categorical grouping, compiles a read-only SQL aggregate, and returns the numerical table and visualization. It also supports correlation and two-group Welch hypothesis tests.
+LangGraph manages a shared state containing the question, dataset, proposed plan, trace, result and error. A supervisor checks the request, then the planner creates a structured plan. In LLM mode, LangChain connects a prompt template to an OpenAI-compatible chat model and a strict Pydantic output parser. Without an API key, my TF-IDF and logistic-regression classifier and schema rules create the plan locally.
 
-I compared the keyword baseline, the ML-only classifier and the hybrid approach using a curated set of 40 questions. Correct tasks increased from 21 to 27 to 40, respectively. I also tested tougher paraphrases and found limits to generalization, so the results should not be interpreted as arbitrary-query accuracy. I created a FastAPI dashboard and exposed the full agent trace for transparency. The main contribution is converting uncertain language interpretation into bounded and reproducible analytical execution.
+The validator checks required columns, data types, supported operations and limits. If the LLM produces an invalid plan or is unavailable, LangGraph conditionally routes to one local repair and revalidates. Only validated plans reach a narrow LangChain analytical tool. SQL handles grouped counts, means and row ranking; Pandas, NumPy and SciPy calculate statistical evidence. The reporter is a deterministic LangChain runnable; the model cannot invent the numerical results. A FastAPI dashboard exposes the table, chart, SQL and trace.
 
-## Likely questions
+My local hybrid planner reproduced 40/40 correct tasks on a small curated benchmark, compared with 21/40 for keyword routing and 27/40 for ML-only intent classification. These are local results, not live LLM accuracy. Automated integration tests cover actual graph execution, LangChain tools, mocked model responses, invalid plans, fallback and safety.
 
-**Why not use an LLM to generate SQL directly?** Free-text SQL can contain incorrect schema references, unsafe operations, or invented assumptions. A structured plan restricts the action space and supports deterministic compilation.
+## Example to demonstrate
 
-**What is agentic here?** Distinct planner, validator, tool executor and reporter roles share state through explicit transitions; optional LLM invalid plans can trigger one repair. The default planner is an ML/rule hybrid, not an autonomous LLM.
+Run:
+```bash
+python -m src.cli "Average revenue by region" --csv experiments/demo_sales.csv
+```
 
-**Why TF-IDF?** It weights informative terms and provides a small, interpretable baseline. It does not capture all semantic paraphrases.
+1. LangGraph accepts the question and invokes the planner.
+2. The plan identifies intent group, numeric measure revenue, categorical group region and aggregation mean.
+3. The validator confirms both columns and the operation.
+4. The LangChain sql_analytics tool compiles a read-only SQLite query.
+5. The result shows North 39,666.67, South 48,333.33 and West 59,000.00.
+6. The reporter returns the table, chart, SQL, and workflow trace.
 
-**Why a logistic regression classifier?** It is computationally cheap for sparse text features and returns class probabilities. Structural constraints help with ambiguous classes.
+With a configured API, repeat using `--mode llm`. Check planner_used=langchain_llm for a successful LLM plan or local_fallback for a repair.
 
-**How is accuracy calculated?** Supported tasks must have the appropriate intent and correct numerical result relative to independent reference calculations. Invalid tasks must abstain. 40-question results are curated and the 12-question challenge illustrates limitations.
+## Questions interviewers may ask
 
-**Why Welch's test?** It does not require equal population variances. It assumes sufficiently independent samples and compares population means; confidence intervals characterize uncertainty.
+- **Why LangChain?** It provides model adapters, prompt templates, typed output parsing, StructuredTool wrappers and a reporting runnable. The model proposes a plan rather than unrestricted SQL.
+- **Why LangGraph?** It represents workflow stages as a StateGraph, shares state between nodes, routes valid plans to tools and invalid LLM plans to one revalidated fallback, and terminates explicitly.
+- **Does the LLM choose tools directly?** No. The plan's validated intent determines tool selection. This intentionally constrains tool access.
+- **Why use local ML too?** It provides offline operation, an experimental baseline and a fallback when the remote model fails.
+- **How do you reduce hallucinations?** Numeric output comes from the supplied dataset, not model guesses. Schema validation and fixed tools reduce hallucination and code-execution risks but do not guarantee correct semantic interpretation.
+- **What tests did you run?** Native and graph parity, prompt/schema privacy, actual LangChain adapter with mocked HTTP, schema and malformed-response repair, no unsafe execution, data uploads, statistics and the curated benchmark.
+- **How is performance measured?** Supported questions must use the correct intent and match independently calculated evidence; unsupported questions must be rejected. The local benchmark is not a production metric.
+- **What remains?** Live provider evaluation, larger independent benchmark, advanced filters/joins, authentication and deployment hardening.
 
-**How do you prevent hallucinations?** Never let the reporter invent a number; derive all numeric claims from tool results. Validate plans and withhold unsupported answers. This reduces a specific failure mode, not all possible semantic errors.
+## Resume description
 
-**How would you improve it?** More independent task data, semantic slot-filling, stronger ambiguity detection, multi-table retrieval, cost/latency evaluation and end-to-end access control.
+**Agentic AI System for Automated Data Analysis | Python, LangChain, LangGraph, LLMs, SQL, Pandas, SciPy, FastAPI**
 
-## Resume bullet suggestion
-- Developed a schema-grounded agent-based framework for natural-language data analysis using TF-IDF, logistic regression, constrained Text-to-SQL, and statistical tools.
-- Evaluated keyword, ML-only and hybrid planning on a curated 40-question benchmark; implemented query validation, evidence-based reporting and FastAPI deployment interface.
+- Implemented a stateful agentic analytics workflow with LangGraph and LangChain for structured natural-language planning, validated tool execution and evidence-based reporting.
+- Built constrained Text-to-SQL and statistical analysis tools with conditional routing, schema validation and a bounded offline ML fallback.
+- Integrated a FastAPI dashboard with charts, analytical evidence and execution traces; evaluated the local planner on a curated 40-question benchmark.
 
-Use only claims you have reviewed, reproduced and can defend. Do not claim real-world production deployment or independent external accuracy.
+Use claims only after reviewing and reproducing the implementation; no production deployment or live LLM accuracy claim is made.

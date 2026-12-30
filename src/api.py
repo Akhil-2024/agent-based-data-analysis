@@ -6,13 +6,13 @@ from typing import Literal
 from src.data import wine,load_csv,schema
 from src.agents import analyze
 
-app=FastAPI(title='Agent-Based AI System for Automated Data Analysis',version='1.0.0')
+app=FastAPI(title='Agentic AI System for Automated Data Analysis',version='2.0.0')
 
 class Request(BaseModel):
     question: str=Field(min_length=1,max_length=500)
     csv: str|None=Field(default=None,max_length=2_000_000)
-    mode: Literal['local','baseline','llm']='local'
-    engine: Literal['native','langgraph']='native'
+    mode: Literal['local','baseline','ml_only','llm']='local'
+    engine: Literal['native','langgraph']='langgraph'
 
 @app.get('/',response_class=HTMLResponse)
 def home():
@@ -33,6 +33,6 @@ def endpoint(req:Request):
         frame=load_csv(req.csv) if req.csv is not None else wine()
         return analyze(req.question,frame,req.mode,req.engine)
     except ImportError as e:
-        raise HTTPException(400,'Optional graph engine not installed. Install requirements-graph.txt.') from e
+        raise HTTPException(500,'Project dependency missing. Install requirements.txt.') from e
     except ValueError as e:
         raise HTTPException(400,str(e)) from e

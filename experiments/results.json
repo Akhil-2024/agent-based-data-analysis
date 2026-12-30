@@ -12,7 +12,7 @@
       "valid_total": 30,
       "rejection_correct": 9,
       "rejection_total": 10,
-      "median_latency_ms": 7.26,
+      "median_latency_ms": 21.29,
       "records": [
         {
           "question": "How many wine observations are there?",
@@ -20,7 +20,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 141.4,
+          "latency_ms": 348.1,
           "error": null
         },
         {
@@ -29,7 +29,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 9.17,
+          "latency_ms": 44.26,
           "error": "Unsupported analytical task."
         },
         {
@@ -38,7 +38,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 5.27,
+          "latency_ms": 16.37,
           "error": "Unsupported analytical task."
         },
         {
@@ -47,7 +47,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 3.65,
+          "latency_ms": 10.96,
           "error": "Unsupported analytical task."
         },
         {
@@ -56,7 +56,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 13.3,
+          "latency_ms": 43.36,
           "error": null
         },
         {
@@ -65,7 +65,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 16.51,
+          "latency_ms": 71.42,
           "error": null
         },
         {
@@ -74,7 +74,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 14.65,
+          "latency_ms": 63.85,
           "error": null
         },
         {
@@ -83,7 +83,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 12.1,
+          "latency_ms": 45.05,
           "error": null
         },
         {
@@ -92,7 +92,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 10.92,
+          "latency_ms": 70.75,
           "error": null
         },
         {
@@ -101,7 +101,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 6.36,
+          "latency_ms": 24.0,
           "error": "Unsupported analytical task."
         },
         {
@@ -110,7 +110,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 10.94,
+          "latency_ms": 37.13,
           "error": null
         },
         {
@@ -119,7 +119,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 7.14,
+          "latency_ms": 14.59,
           "error": "Unsupported analytical task."
         },
         {
@@ -128,7 +128,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 4.93,
+          "latency_ms": 11.45,
           "error": "Unsupported analytical task."
         },
         {
@@ -137,7 +137,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 7.39,
+          "latency_ms": 18.57,
           "error": null
         },
         {
@@ -146,7 +146,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 15.27,
+          "latency_ms": 55.84,
           "error": null
         },
         {
@@ -155,7 +155,7 @@
           "actual_intent": "correlation",
           "status": "ok",
           "correct": true,
-          "latency_ms": 7.05,
+          "latency_ms": 61.57,
           "error": null
         },
         {
@@ -164,7 +164,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 5.93,
+          "latency_ms": 7.62,
           "error": "Unsupported analytical task."
         },
         {
@@ -173,7 +173,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 10.04,
+          "latency_ms": 118.53,
           "error": "Unsupported analytical task."
         },
         {
@@ -182,7 +182,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 4.16,
+          "latency_ms": 6.91,
           "error": "Unsupported analytical task."
         },
         {
@@ -191,7 +191,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 11.1,
+          "latency_ms": 42.14,
           "error": null
         },
         {
@@ -200,7 +200,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 14.08,
+          "latency_ms": 63.24,
           "error": null
         },
         {
@@ -209,7 +209,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 4.17,
+          "latency_ms": 9.16,
           "error": "Unsupported analytical task."
         },
         {
@@ -218,7 +218,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 5.17,
+          "latency_ms": 9.69,
           "error": "Unsupported analytical task."
         },
         {
@@ -227,7 +227,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": false,
-          "latency_ms": 10.46,
+          "latency_ms": 62.2,
           "error": null
         },
         {
@@ -236,7 +236,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": false,
-          "latency_ms": 19.41,
+          "latency_ms": 32.85,
           "error": null
         },
         {
@@ -245,7 +245,7 @@
           "actual_intent": "test",
           "status": "ok",
           "correct": true,
-          "latency_ms": 25.89,
+          "latency_ms": 51.28,
           "error": null
         },
         {
@@ -254,7 +254,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 5.59,
+          "latency_ms": 62.71,
           "error": null
         },
         {
@@ -263,7 +263,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 4.44,
+          "latency_ms": 18.55,
           "error": "Unsupported analytical task."
         },
         {
@@ -272,7 +272,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 15.97,
+          "latency_ms": 8.44,
           "error": "Unsupported analytical task."
         },
         {
@@ -281,7 +281,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": false,
-          "latency_ms": 22.12,
+          "latency_ms": 31.25,
           "error": null
         },
         {
@@ -290,7 +290,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.16,
+          "latency_ms": 4.21,
           "error": "Question rejected: empty, too long, or requests unsafe operations."
         },
         {
@@ -299,7 +299,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.01,
+          "latency_ms": 2.29,
           "error": "Question rejected: empty, too long, or requests unsafe operations."
         },
         {
@@ -308,7 +308,7 @@
           "actual_intent": "correlation",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 5.28,
+          "latency_ms": 9.28,
           "error": "Specify exactly two numeric columns."
         },
         {
@@ -317,7 +317,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.08,
+          "latency_ms": 2.22,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -326,7 +326,7 @@
           "actual_intent": "unsupported",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 3.6,
+          "latency_ms": 6.52,
           "error": "Unsupported analytical task."
         },
         {
@@ -335,7 +335,7 @@
           "actual_intent": "top",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 6.07,
+          "latency_ms": 7.44,
           "error": "Ranking limit must be 1\u2013100."
         },
         {
@@ -344,7 +344,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": false,
-          "latency_ms": 7.61,
+          "latency_ms": 39.42,
           "error": null
         },
         {
@@ -353,7 +353,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.04,
+          "latency_ms": 4.76,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -362,7 +362,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.01,
+          "latency_ms": 4.39,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -371,7 +371,7 @@
           "actual_intent": "correlation",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 12.81,
+          "latency_ms": 12.94,
           "error": "Specify exactly two numeric columns."
         }
       ]
@@ -383,7 +383,7 @@
       "valid_total": 30,
       "rejection_correct": 8,
       "rejection_total": 10,
-      "median_latency_ms": 17.52,
+      "median_latency_ms": 34.47,
       "records": [
         {
           "question": "How many wine observations are there?",
@@ -391,7 +391,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 40.38,
+          "latency_ms": 45.6,
           "error": null
         },
         {
@@ -400,7 +400,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 45.89,
+          "latency_ms": 33.1,
           "error": null
         },
         {
@@ -409,7 +409,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 20.9,
+          "latency_ms": 85.33,
           "error": null
         },
         {
@@ -418,7 +418,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 34.5,
+          "latency_ms": 63.41,
           "error": null
         },
         {
@@ -427,7 +427,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 16.16,
+          "latency_ms": 42.55,
           "error": null
         },
         {
@@ -436,7 +436,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 8.55,
+          "latency_ms": 105.3,
           "error": null
         },
         {
@@ -445,7 +445,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 18.81,
+          "latency_ms": 37.46,
           "error": null
         },
         {
@@ -454,7 +454,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 13.2,
+          "latency_ms": 36.5,
           "error": null
         },
         {
@@ -463,7 +463,7 @@
           "actual_intent": "count",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 3.97,
+          "latency_ms": 14.32,
           "error": "For a dataset-wide count/profile, omit individual column names."
         },
         {
@@ -472,7 +472,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 25.38,
+          "latency_ms": 36.66,
           "error": null
         },
         {
@@ -481,7 +481,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 13.88,
+          "latency_ms": 32.05,
           "error": null
         },
         {
@@ -490,7 +490,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 17.69,
+          "latency_ms": 26.93,
           "error": null
         },
         {
@@ -499,7 +499,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 11.89,
+          "latency_ms": 33.98,
           "error": null
         },
         {
@@ -508,7 +508,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 18.87,
+          "latency_ms": 31.9,
           "error": null
         },
         {
@@ -517,7 +517,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 13.88,
+          "latency_ms": 43.25,
           "error": null
         },
         {
@@ -526,7 +526,7 @@
           "actual_intent": "summary",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 11.14,
+          "latency_ms": 17.87,
           "error": "Specify exactly one numeric column."
         },
         {
@@ -535,7 +535,7 @@
           "actual_intent": "summary",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 32.92,
+          "latency_ms": 8.28,
           "error": "Specify exactly one numeric column."
         },
         {
@@ -544,7 +544,7 @@
           "actual_intent": "summary",
           "status": "rejected",
           "correct": false,
-          "latency_ms": 10.94,
+          "latency_ms": 6.64,
           "error": "Specify exactly one numeric column."
         },
         {
@@ -553,7 +553,7 @@
           "actual_intent": "correlation",
           "status": "ok",
           "correct": true,
-          "latency_ms": 21.08,
+          "latency_ms": 18.72,
           "error": null
         },
         {
@@ -562,7 +562,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 19.54,
+          "latency_ms": 26.09,
           "error": null
         },
         {
@@ -571,7 +571,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 17.34,
+          "latency_ms": 44.56,
           "error": null
         },
         {
@@ -580,7 +580,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 12.52,
+          "latency_ms": 46.42,
           "error": null
         },
         {
@@ -589,7 +589,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 10.8,
+          "latency_ms": 34.95,
           "error": null
         },
         {
@@ -598,7 +598,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 16.99,
+          "latency_ms": 92.19,
           "error": null
         },
         {
@@ -607,7 +607,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 33.1,
+          "latency_ms": 74.12,
           "error": null
         },
         {
@@ -616,7 +616,7 @@
           "actual_intent": "test",
           "status": "ok",
           "correct": true,
-          "latency_ms": 42.81,
+          "latency_ms": 100.69,
           "error": null
         },
         {
@@ -625,7 +625,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 33.9,
+          "latency_ms": 66.46,
           "error": null
         },
         {
@@ -634,7 +634,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 21.75,
+          "latency_ms": 162.71,
           "error": null
         },
         {
@@ -643,7 +643,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 33.55,
+          "latency_ms": 64.95,
           "error": null
         },
         {
@@ -652,7 +652,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 26.75,
+          "latency_ms": 96.48,
           "error": null
         },
         {
@@ -661,7 +661,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.5,
+          "latency_ms": 1.72,
           "error": "Question rejected: empty, too long, or requests unsafe operations."
         },
         {
@@ -670,7 +670,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.01,
+          "latency_ms": 1.49,
           "error": "Question rejected: empty, too long, or requests unsafe operations."
         },
         {
@@ -679,7 +679,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 47.11,
+          "latency_ms": 21.07,
           "error": null
         },
         {
@@ -688,7 +688,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.03,
+          "latency_ms": 3.53,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -697,7 +697,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 7.55,
+          "latency_ms": 8.15,
           "error": "Question is outside the supported analytical operations."
         },
         {
@@ -706,7 +706,7 @@
           "actual_intent": "top",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 4.54,
+          "latency_ms": 7.45,
           "error": "Ranking limit must be 1\u2013100."
         },
         {
@@ -715,7 +715,7 @@
           "actual_intent": "test",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 47.99,
+          "latency_ms": 14.45,
           "error": "Specify one numeric column, a category column and exactly two group labels."
         },
         {
@@ -724,7 +724,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.03,
+          "latency_ms": 2.83,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -733,7 +733,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.01,
+          "latency_ms": 2.12,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -742,7 +742,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": false,
-          "latency_ms": 17.99,
+          "latency_ms": 40.96,
           "error": null
         }
       ]
@@ -754,7 +754,7 @@
       "valid_total": 30,
       "rejection_correct": 10,
       "rejection_total": 10,
-      "median_latency_ms": 11.03,
+      "median_latency_ms": 31.07,
       "records": [
         {
           "question": "How many wine observations are there?",
@@ -762,7 +762,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 18.09,
+          "latency_ms": 44.23,
           "error": null
         },
         {
@@ -771,7 +771,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 31.09,
+          "latency_ms": 33.64,
           "error": null
         },
         {
@@ -780,7 +780,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 14.2,
+          "latency_ms": 39.08,
           "error": null
         },
         {
@@ -789,7 +789,7 @@
           "actual_intent": "count",
           "status": "ok",
           "correct": true,
-          "latency_ms": 15.71,
+          "latency_ms": 23.82,
           "error": null
         },
         {
@@ -798,7 +798,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 17.45,
+          "latency_ms": 40.1,
           "error": null
         },
         {
@@ -807,7 +807,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 19.88,
+          "latency_ms": 29.22,
           "error": null
         },
         {
@@ -816,7 +816,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 13.17,
+          "latency_ms": 27.31,
           "error": null
         },
         {
@@ -825,7 +825,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 10.47,
+          "latency_ms": 49.7,
           "error": null
         },
         {
@@ -834,7 +834,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 10.92,
+          "latency_ms": 48.92,
           "error": null
         },
         {
@@ -843,7 +843,7 @@
           "actual_intent": "group",
           "status": "ok",
           "correct": true,
-          "latency_ms": 7.14,
+          "latency_ms": 31.67,
           "error": null
         },
         {
@@ -852,7 +852,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 7.24,
+          "latency_ms": 39.84,
           "error": null
         },
         {
@@ -861,7 +861,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 11.03,
+          "latency_ms": 27.61,
           "error": null
         },
         {
@@ -870,7 +870,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 12.78,
+          "latency_ms": 29.44,
           "error": null
         },
         {
@@ -879,7 +879,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 7.26,
+          "latency_ms": 57.58,
           "error": null
         },
         {
@@ -888,7 +888,7 @@
           "actual_intent": "summary",
           "status": "ok",
           "correct": true,
-          "latency_ms": 10.69,
+          "latency_ms": 31.39,
           "error": null
         },
         {
@@ -897,7 +897,7 @@
           "actual_intent": "correlation",
           "status": "ok",
           "correct": true,
-          "latency_ms": 11.03,
+          "latency_ms": 39.54,
           "error": null
         },
         {
@@ -906,7 +906,7 @@
           "actual_intent": "correlation",
           "status": "ok",
           "correct": true,
-          "latency_ms": 38.8,
+          "latency_ms": 27.1,
           "error": null
         },
         {
@@ -915,7 +915,7 @@
           "actual_intent": "correlation",
           "status": "ok",
           "correct": true,
-          "latency_ms": 18.18,
+          "latency_ms": 51.9,
           "error": null
         },
         {
@@ -924,7 +924,7 @@
           "actual_intent": "correlation",
           "status": "ok",
           "correct": true,
-          "latency_ms": 10.71,
+          "latency_ms": 44.36,
           "error": null
         },
         {
@@ -933,7 +933,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 23.79,
+          "latency_ms": 33.45,
           "error": null
         },
         {
@@ -942,7 +942,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 25.85,
+          "latency_ms": 52.76,
           "error": null
         },
         {
@@ -951,7 +951,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 20.55,
+          "latency_ms": 35.91,
           "error": null
         },
         {
@@ -960,7 +960,7 @@
           "actual_intent": "top",
           "status": "ok",
           "correct": true,
-          "latency_ms": 17.77,
+          "latency_ms": 30.75,
           "error": null
         },
         {
@@ -969,7 +969,7 @@
           "actual_intent": "test",
           "status": "ok",
           "correct": true,
-          "latency_ms": 25.95,
+          "latency_ms": 69.69,
           "error": null
         },
         {
@@ -978,7 +978,7 @@
           "actual_intent": "test",
           "status": "ok",
           "correct": true,
-          "latency_ms": 19.76,
+          "latency_ms": 29.06,
           "error": null
         },
         {
@@ -987,7 +987,7 @@
           "actual_intent": "test",
           "status": "ok",
           "correct": true,
-          "latency_ms": 66.52,
+          "latency_ms": 35.82,
           "error": null
         },
         {
@@ -996,7 +996,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 13.31,
+          "latency_ms": 30.7,
           "error": null
         },
         {
@@ -1005,7 +1005,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 8.76,
+          "latency_ms": 32.87,
           "error": null
         },
         {
@@ -1014,7 +1014,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 7.66,
+          "latency_ms": 25.98,
           "error": null
         },
         {
@@ -1023,7 +1023,7 @@
           "actual_intent": "profile",
           "status": "ok",
           "correct": true,
-          "latency_ms": 11.7,
+          "latency_ms": 32.28,
           "error": null
         },
         {
@@ -1032,7 +1032,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.02,
+          "latency_ms": 4.32,
           "error": "Question rejected: empty, too long, or requests unsafe operations."
         },
         {
@@ -1041,7 +1041,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.01,
+          "latency_ms": 1.88,
           "error": "Question rejected: empty, too long, or requests unsafe operations."
         },
         {
@@ -1050,7 +1050,7 @@
           "actual_intent": "correlation",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 3.95,
+          "latency_ms": 9.82,
           "error": "Specify exactly two numeric columns."
         },
         {
@@ -1059,7 +1059,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.02,
+          "latency_ms": 2.45,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -1068,7 +1068,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 2.83,
+          "latency_ms": 13.89,
           "error": "Question is outside the supported analytical operations."
         },
         {
@@ -1077,7 +1077,7 @@
           "actual_intent": "top",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 6.51,
+          "latency_ms": 13.97,
           "error": "Ranking limit must be 1\u2013100."
         },
         {
@@ -1086,7 +1086,7 @@
           "actual_intent": "test",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 7.91,
+          "latency_ms": 12.03,
           "error": "Specify one numeric column, a category column and exactly two group labels."
         },
         {
@@ -1095,7 +1095,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.03,
+          "latency_ms": 2.35,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -1104,7 +1104,7 @@
           "actual_intent": null,
           "status": "rejected",
           "correct": true,
-          "latency_ms": 0.01,
+          "latency_ms": 3.45,
           "error": "Filters, joins, prediction and causal modeling are not supported."
         },
         {
@@ -1113,7 +1113,7 @@
           "actual_intent": "correlation",
           "status": "rejected",
           "correct": true,
-          "latency_ms": 10.98,
+          "latency_ms": 16.95,
           "error": "Specify exactly two numeric columns."
         }
       ]
